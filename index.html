@@ -19,7 +19,8 @@
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+::selection{background:var(--red);color:#fff}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;word-spacing:.06em;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(36px,5.4vw,60px);font-weight:700}
 h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
 h3{font-size:20px;font-weight:600}
@@ -36,7 +37,7 @@ nav{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content
 .lede{font-size:18px;color:var(--mute);max-width:60ch;margin-top:16px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink);font-size:16px;cursor:pointer;background:transparent;color:var(--ink)}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red{background:#d41d12;border-color:#d41d12;color:#fff}
 .btn:focus-visible,.copy:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .term{background:#0b0d0e;color:#d9dee2;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 #ffffff14 inset}
 .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #22282c;font-size:13px;color:#8b959c}
@@ -72,7 +73,7 @@ nav{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content
 .price small{font:500 15px Inter,sans-serif;color:#a9b2b9}
 .plan ul{margin:0;padding-left:18px;color:#cfd6db;display:grid;gap:6px}
 .sub{margin-top:12px;max-width:62ch}
-.mid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 32px;align-items:center;margin-top:40px;padding:24px 28px;border-left:4px solid var(--red);background:var(--panel);border-radius:0 14px 14px 0}
+.mid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 32px;align-items:center;margin-top:40px;padding:26px 30px;border:1px solid #e8251a47;background:#e8251a10;border-radius:16px}
 .mid p{margin-top:8px;color:var(--mute);max-width:70ch}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
 .vs>div{border:1px solid #343c42;border-radius:14px;padding:22px 24px}
@@ -94,9 +95,34 @@ pre .c{color:#7d8890}
 .cbox a{font-weight:600}
 footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (prefers-reduced-motion:no-preference){.stop{animation:hit .5s ease-out .6s both}.step:nth-child(2) .stop{animation-delay:1.2s}}
-@keyframes hit{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@keyframes hit{from{background:#e8251a80;transform:translateX(-6px)}to{background:#e8251a1f;transform:none}}
 @media(max-width:900px){.steps3{grid-template-columns:minmax(0,1fr)}.step{border-right:0;border-bottom:1px solid #22282c}.top,.how,.inst,.contact{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fig3,.plans,.mid,.vs{grid-template-columns:minmax(0,1fr)}.price,.vs .v{white-space:normal}.links{display:none}.lede{font-size:17px}}
+.pan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px 64px;align-items:center}
+.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:baseline}
+.checks li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--red);transform:translateY(-2px)}
+.dash{background:#f3f5f7;color:#0d0f10;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 28px 56px -28px rgba(13,15,16,.45),0 2px 6px rgba(13,15,16,.08)}
+.dbar{background:#0d0f10;color:#eef1f3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;font:600 14px "Inter Tight",sans-serif}
+.dlogo{display:flex;align-items:center;gap:8px}
+.live{display:flex;align-items:center;gap:7px;font:500 13px Inter,sans-serif;color:#cfd6db}
+.live i{width:8px;height:8px;border-radius:50%;background:#1fb463}
+.dk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px 18px 6px}
+.dk div{background:#fff;border:1px solid #dde2e6;border-radius:12px;padding:12px 14px}
+.dk b{display:block;font:800 clamp(22px,2.4vw,30px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dk b.r{color:#d11f15}
+.dk span{display:block;font-size:13px;line-height:1.35;color:#5a636a;margin-top:4px}
+.dev{margin:10px 18px;background:#fff;border:1px solid #dde2e6;border-radius:12px;padding:14px 16px;display:flex;gap:16px;justify-content:space-between;align-items:flex-start}
+.dev:last-child{margin-bottom:18px}
+.dev h3{margin:0;font:700 16px/1.3 "Inter Tight",sans-serif;letter-spacing:-.01em}
+.dev p{font-size:14px;color:#5a636a;margin-top:2px}
+.dt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.t{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#eef1f3;color:#2b3237}
+.t.r{background:#fde8e6;color:#b81a10}
+.dbtn{flex:none;background:#0d0f10;color:#fff;font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.dmute{flex:none;font-size:13px;color:#5a636a;white-space:nowrap}
+@media(max-width:900px){.pan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dev{flex-direction:column;gap:10px}.dk{gap:8px;padding:12px 12px 4px}.dk div{padding:10px}.dev{margin:8px 12px}.dbar .live{display:none}}
 </style>
 </head>
 <body>
@@ -105,7 +131,7 @@ footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
     <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="#e8251a"/><path d="M10.5 16.5l3.8 3.8 7.4-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     Vigía
   </a>
-  <div class="links"><a href="#como">Cómo funciona</a><a href="#precios">Precios</a><a href="#instalar">Instalar</a><a href="#contacto">Contacto</a></div>
+  <div class="links"><a href="#como">Cómo funciona</a><a href="#panel">Panel</a><a href="#precios">Precios</a><a href="#instalar">Instalar</a><a href="#contacto">Contacto</a></div>
 </nav>
 
 <header class="band hero" id="inicio">
@@ -170,6 +196,22 @@ footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
       <div class="item"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#e8251a" stroke-width="2.2"/><path d="M7 17 17 7" stroke="#e8251a" stroke-width="2.2"/></svg></div><div><h3>Frena antes de que salga</h3><p>Si hay un dato personal, la IA no lo ve o el envío no se ejecuta. Te devuelve la misma frase con el dato tapado para que sigas trabajando.</p></div></div>
       <div class="item"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6z M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><div><h3>Avisa y propone el arreglo</h3><p>Su agente abre un aviso en GitHub con la ley que aplica y la multa posible, y propone el cambio al código, verificado. Una persona solo aprueba.</p></div></div>
       <div class="item"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V6l7-3 7 3v14M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><div><h3>Cita la ley exacta</h3><p>Mistral busca el artículo que aplica, un verificador exige la frase literal y Croma confirma que sigue vigente. Inkling, de Velum Labs, es el respaldo del agente.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="panel">
+  <div class="wrap pan">
+    <div>
+      <h2>Tu equipo lo ve todo en un panel, en vivo</h2>
+      <p class="sub" style="color:var(--mute)">Cada vez que Vigía frena algo, aparece al instante: qué tipo de dato era, qué ley aplica, cuánto podía costar la multa y el aviso que ya llegó al equipo. Se entiende sin leer código.</p>
+      <ul class="checks"><li>Nunca muestra el dato, solo qué tipo era</li><li>Trabaja 24/7, sin que nadie tenga que revisar</li><li>Un clic para abrir el aviso en GitHub</li></ul>
+    </div>
+    <div class="dash" role="img" aria-label="Panel de Vigía en vivo: 2 datos frenados, 2.912 millones de pesos en multas evitadas y el envío de un RUT bloqueado">
+      <div class="dbar"><span class="dlogo"><svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="#e8251a"/><path d="M10.5 16.5l3.8 3.8 7.4-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Vigía · Panel de cumplimiento</span><span class="live"><i></i>En vivo</span></div>
+      <div class="dk"><div><b>2</b><span>datos frenados antes de salir</span></div><div><b class="r">$2.912 M</b><span>en multas evitadas (máximo legal)</span></div><div><b>2</b><span>avisos enviados al equipo</span></div></div>
+      <div class="dev"><div><h3>Se frenó el envío de un RUT fuera de la empresa</h3><p>La IA intentó mandarlo con un comando. No salió nada.</p><div class="dt"><span class="t r">Bloqueado</span><span class="t">Ley 21.719 · Chile</span><span class="t">Multa posible: hasta $1.456 millones</span></div></div><span class="dbtn">Ver aviso #22</span></div>
+      <div class="dev"><div><h3>Se frenó un mensaje con un RUT</h3><p>La IA nunca lo vio. Vigía tapó el dato.</p><div class="dt"><span class="t r">Bloqueado</span><span class="t">Ley 21.719 · Chile</span></div></div><span class="dmute">Avisado al equipo</span></div>
     </div>
   </div>
 </section>
