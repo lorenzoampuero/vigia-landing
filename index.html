@@ -72,6 +72,15 @@ nav{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content
 .price small{font:500 15px Inter,sans-serif;color:#a9b2b9}
 .plan ul{margin:0;padding-left:18px;color:#cfd6db;display:grid;gap:6px}
 .sub{margin-top:12px;max-width:62ch}
+.mid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 32px;align-items:center;margin-top:40px;padding:24px 28px;border-left:4px solid var(--red);background:var(--panel);border-radius:0 14px 14px 0}
+.mid p{margin-top:8px;color:var(--mute);max-width:70ch}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.vs>div{border:1px solid #343c42;border-radius:14px;padding:22px 24px}
+.vs>.hl{border:2px solid var(--red)}
+.vs .k{font-size:13px;color:#a9b2b9;text-transform:uppercase;letter-spacing:.06em}
+.vs .v{font:700 clamp(32px,4vw,44px)/1.1 "Inter Tight",sans-serif;margin:8px 0 14px;white-space:nowrap}
+.vs .v small{font:500 15px Inter,sans-serif;color:#a9b2b9}
+.vs ul{margin:0;padding-left:18px;color:#cfd6db;display:grid;gap:6px}
 .inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 56px;align-items:start}
 .code{background:#0b0d0e;color:#d9dee2;border-radius:14px;overflow:hidden}
 .code .bar{justify-content:space-between}
@@ -87,7 +96,7 @@ footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
 @media (prefers-reduced-motion:no-preference){.stop{animation:hit .5s ease-out .6s both}.step:nth-child(2) .stop{animation-delay:1.2s}}
 @keyframes hit{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 @media(max-width:900px){.steps3{grid-template-columns:minmax(0,1fr)}.step{border-right:0;border-bottom:1px solid #22282c}.top,.how,.inst,.contact{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.fig3,.plans{grid-template-columns:minmax(0,1fr)}.links{display:none}.lede{font-size:17px}}
+@media(max-width:600px){.fig3,.plans,.mid,.vs{grid-template-columns:minmax(0,1fr)}.links{display:none}.lede{font-size:17px}}
 </style>
 </head>
 <body>
@@ -142,6 +151,10 @@ footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
       <div><div class="num">42 %</div><p>de los trabajadores en Chile usa IA a diario. Solo un tercio recibió reglas para usarla.</p><div class="src">Encuesta Buk, abril 2026</div></div>
       <div><div class="num">R$ 50 M</div><p>Tope por infracción en Brasil, donde la ley ya multa: TikTok pagó R$ 153,7 M en 2026.</p><div class="src">LGPD, art. 52 · ANPD</div></div>
     </div>
+    <div class="mid">
+      <div class="num r">35–140 %</div>
+      <div><h3>Para una empresa mediana, una multa así puede ser la quiebra</h3><p>En Chile hay unas 30.000 empresas medianas. Cada una vende entre $1.037 y $4.148 millones al año. Una sola multa de $1.456 millones se lleva entre un tercio y más de un año completo de ventas.</p><div class="src">Ley 20.416 (mediana: 25.000 a 100.000 UF de ventas al año) · INE, RUE 2025 · UF dic-2026</div></div>
+    </div>
   </div>
 </section>
 
@@ -164,7 +177,11 @@ footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
 <section class="band dark" id="precios">
   <div class="wrap">
     <h2>Precios</h2>
-    <p class="sub">Revisar a mano lo que hace la IA exige un equipo de cumplimiento: unos $138 millones al año. Vigía para 20 desarrolladores: unos $3,7 millones.</p>
+    <p class="sub">Gratis para cada desarrollador. El equipo paga US$ 15 por persona al mes. Ahorras plata y tiempo frente a revisarlo a mano.</p>
+    <div class="vs">
+      <div><div class="k">Revisión manual · equipo de cumplimiento</div><div class="v">$138 M <small>al año</small></div><ul><li>Un oficial de cumplimiento, dos analistas y un abogado externo</li><li>Trabaja en horario de oficina</li><li>Revisa después: una filtración tarda en promedio 241 días en detectarse y contenerse (IBM)</li></ul></div>
+      <div class="hl"><div class="k">Vigía · equipo de 20 desarrolladores</div><div class="v">$3,7 M <small>al año</small></div><ul><li>Cero personas extra: es automático</li><li>Funciona 24/7, en cada chat del proyecto</li><li>Frena antes de que el dato salga, en 0,3 segundos</li></ul></div>
+    </div>
     <div class="plans">
       <div class="plan"><h3>Libre</h3><div class="price">US$ 0</div><ul><li>El guardia en el computador de cada desarrollador</li><li>Frena mensajes y envíos con datos personales</li></ul></div>
       <div class="plan hl"><h3>Equipo</h3><div class="price">US$ 15 <small>por dev al mes</small></div><ul><li>Todo lo de Libre</li><li>Agente que avisa en GitHub y propone arreglos verificados</li><li>Revisión diaria del repositorio</li><li>Multa estimada por hallazgo</li></ul></div>
