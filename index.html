@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product landing for developers and the people who pay fines; calm, exact, a bit of alarm
+   IDEA a control-room panel: the agent's terminal is the readout and Vigía is the red stop on it
+   PICTURE the real terminal output of Vigía, wide, three moments: message stopped, send blocked, issue + fix
+   COLOUR steel panel #d5dbe0, black ink, white, alarm red #e8251a; night #16191c
+   TYPE Inter Tight 700 display + Inter text, JetBrains Mono only inside the terminal
+   LAYOUT title across the top with the action, terminal full width beneath; then figures, steps, prices, install, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0d0f10,#eef1f3);--mute:light-dark(#4a5258,#a9b2b9);--panel:light-dark(#d5dbe0,#23292e);--line:light-dark(#b9c2c9,#343c42);--red:#e8251a;--card:light-dark(#ffffff,#1c2125)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px "Inter Tight",sans-serif;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.hero{background:var(--panel)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:32px}
+.lede{font-size:18px;color:var(--mute);max-width:60ch;margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--ink);font-size:16px;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,.copy:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.term{background:#0b0d0e;color:#d9dee2;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 #ffffff14 inset}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #22282c;font-size:13px;color:#8b959c}
+.bar i{width:11px;height:11px;border-radius:50%;background:#2c3338;display:block}
+.bar span{margin-left:8px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.step{padding:20px 22px 24px;border-right:1px solid #22282c;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace}
+.step:last-child{border-right:0}
+.tag{font:600 13px Inter,sans-serif;color:#8b959c;margin-bottom:12px}
+.you{color:#9fb0bb}
+.you b{color:#fff;font-weight:600}
+.stop{margin-top:12px;padding:10px 12px;border-left:3px solid var(--red);background:#e8251a1f;color:#fff}
+.stop strong{color:#ff6b5f}
+.ok{margin-top:10px;color:#9be3b5}
+.ok code{overflow-wrap:anywhere}
+.fig3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.num{font:700 clamp(38px,5vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.num.r{color:var(--red)}
+.fig3 p{margin-top:10px;color:var(--mute)}
+.src{font-size:13px;color:var(--mute);margin-top:6px}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 56px}
+.list{display:grid;gap:22px}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding-top:22px;border-top:1px solid var(--line)}
+.dot{width:44px;height:44px;border-radius:50%;background:var(--panel);display:grid;place-items:center}
+.dot svg{width:22px;height:22px}
+.item p{color:var(--mute);margin-top:6px}
+.dark{background:#0d0f10;color:#eef1f3}
+.dark .src,.dark .sub{color:#a9b2b9}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.plan{border:1px solid #343c42;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.plan.hl{border:2px solid var(--red)}
+.price{font:700 40px/1 "Inter Tight",sans-serif;white-space:nowrap}
+.price small{font:500 15px Inter,sans-serif;color:#a9b2b9}
+.plan ul{margin:0;padding-left:18px;color:#cfd6db;display:grid;gap:6px}
+.sub{margin-top:12px;max-width:62ch}
+.inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 56px;align-items:start}
+.code{background:#0b0d0e;color:#d9dee2;border-radius:14px;overflow:hidden}
+.code .bar{justify-content:space-between}
+.copy{min-height:36px;padding:0 14px;border-radius:8px;border:1px solid #3a4248;background:#1a1f22;color:#eef1f3;font:600 14px Inter,sans-serif;cursor:pointer}
+pre{margin:0;padding:18px 20px;overflow-x:auto;font:14px/1.7 "JetBrains Mono",ui-monospace,monospace}
+pre .c{color:#7d8890}
+.laws{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pill{padding:8px 14px;border-radius:999px;background:var(--panel);font-size:14px;font-weight:500}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.cbox{background:var(--panel);border-radius:14px;padding:24px;display:grid;gap:14px}
+.cbox a{font-weight:600}
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (prefers-reduced-motion:no-preference){.stop{animation:hit .5s ease-out .6s both}.step:nth-child(2) .stop{animation-delay:1.2s}}
+@keyframes hit{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.steps3{grid-template-columns:minmax(0,1fr)}.step{border-right:0;border-bottom:1px solid #22282c}.top,.how,.inst,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig3,.plans{grid-template-columns:minmax(0,1fr)}.links{display:none}.lede{font-size:17px}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#inicio" aria-label="Vigía">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="#e8251a"/><path d="M10.5 16.5l3.8 3.8 7.4-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Vigía
+  </a>
+  <div class="links"><a href="#como">Cómo funciona</a><a href="#precios">Precios</a><a href="#instalar">Instalar</a><a href="#contacto">Contacto</a></div>
+</nav>
+
+<header class="band hero" id="inicio">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Un firewall para tus agentes de IA</h1>
+        <p class="lede">Vigía revisa todo lo que la IA intenta leer o enviar, y frena los datos personales en 0,3 segundos, antes de que salgan de tu empresa. Después avisa a tu equipo y propone el arreglo, sola.</p>
+      </div>
+      <div class="cta"><a class="btn red" href="#instalar">Instalar Vigía</a><a class="btn" href="#contacto">Hablar con el equipo</a></div>
+    </div>
+    <div class="term" role="img" aria-label="Salida real de Vigía en Claude Code: frena un mensaje con RUT, bloquea un envío y abre un aviso en GitHub">
+      <div class="bar"><i></i><i></i><i></i><span>Claude Code · carpeta con Vigía instalado</span></div>
+      <div class="steps3">
+        <div class="step">
+          <div class="tag">1 · Frena el mensaje</div>
+          <div class="you">&gt; <b>revisa la ficha del paciente RUT 12.345.678-5, tiene dolor torácico</b></div>
+          <div class="stop"><strong>🛡 Vigía frenó tu mensaje:</strong> traía 1 RUT. El modelo no lo vio.</div>
+          <div class="ok">Versión segura: revisa la ficha del paciente RUT [RUT·CL], tiene dolor torácico</div>
+        </div>
+        <div class="step">
+          <div class="tag">2 · Bloquea el envío</div>
+          <div class="you">La IA intenta: <b>curl -X POST …/pacientes -d rut=12345678-5</b></div>
+          <div class="stop"><strong>🛡 Vigía frenó el envío:</strong> 1 RUT iba a localhost. No salió nada.</div>
+          <div class="ok">Aplica: Ley 21.719 (Chile)</div>
+        </div>
+        <div class="step">
+          <div class="tag">3 · Avisa y propone el arreglo</div>
+          <div class="you">El agente de Vigía ya abrió el aviso para el equipo en GitHub.</div>
+          <div class="ok">Issue: qué pasó, qué ley aplica y qué hacer. Sin el dato.</div>
+          <div class="ok">Pull request: <code>${paciente.rut}</code> → <code>[rut omitido]</code> · verificado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Por qué ahora</h2>
+    <div class="fig3" style="margin-top:28px">
+      <div><div class="num r">$1.456 M</div><p>Multa máxima por una infracción gravísima, como filtrar datos de salud: 20.000 UTM. Rige desde el 15 de octubre de 2027.</p><div class="src">Ley 21.719, art. 35 · UTM dic-2026</div></div>
+      <div><div class="num">42 %</div><p>de los trabajadores en Chile usa IA a diario. Solo un tercio recibió reglas para usarla.</p><div class="src">Encuesta Buk, abril 2026</div></div>
+      <div><div class="num">R$ 50 M</div><p>Tope por infracción en Brasil, donde la ley ya multa: TikTok pagó R$ 153,7 M en 2026.</p><div class="src">LGPD, art. 52 · ANPD</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como" style="background:var(--panel)">
+  <div class="wrap how">
+    <div>
+      <h2>Cómo funciona</h2>
+      <p class="sub" style="color:var(--mute)">Es un guardia en la puerta de tu agente. Se instala una vez por proyecto y trabaja solo: nadie tiene que revisar a mano lo que hace la IA.</p>
+      <div class="laws"><span class="pill">RUT · Chile</span><span class="pill">CPF · Brasil</span><span class="pill">Tarjetas de crédito</span><span class="pill">DNI y NIE · España</span><span class="pill">SSN · EE. UU.</span></div>
+    </div>
+    <div class="list">
+      <div class="item"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div><div><h3>Revisa en tres momentos</h3><p>El mensaje que escribes, cada acción antes de ejecutarse (comandos, web, conexiones MCP, subagentes) y cada resultado. Valida el dígito verificador: un número cualquiera no dispara la alarma.</p></div></div>
+      <div class="item"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#e8251a" stroke-width="2.2"/><path d="M7 17 17 7" stroke="#e8251a" stroke-width="2.2"/></svg></div><div><h3>Frena antes de que salga</h3><p>Si hay un dato personal, la IA no lo ve o el envío no se ejecuta. Te devuelve la misma frase con el dato tapado para que sigas trabajando.</p></div></div>
+      <div class="item"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6z M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><div><h3>Avisa y propone el arreglo</h3><p>Su agente abre un aviso en GitHub con la ley que aplica y la multa posible, y propone el cambio al código, verificado. Una persona solo aprueba.</p></div></div>
+      <div class="item"><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V6l7-3 7 3v14M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><div><h3>Cita la ley exacta</h3><p>Mistral busca el artículo que aplica, un verificador exige la frase literal y Croma confirma que sigue vigente. Inkling, de Velum Labs, es el respaldo del agente.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="precios">
+  <div class="wrap">
+    <h2>Precios</h2>
+    <p class="sub">Revisar a mano lo que hace la IA exige un equipo de cumplimiento: unos $138 millones al año. Vigía para 20 desarrolladores: unos $3,7 millones.</p>
+    <div class="plans">
+      <div class="plan"><h3>Libre</h3><div class="price">US$ 0</div><ul><li>El guardia en el computador de cada desarrollador</li><li>Frena mensajes y envíos con datos personales</li></ul></div>
+      <div class="plan hl"><h3>Equipo</h3><div class="price">US$ 15 <small>por dev al mes</small></div><ul><li>Todo lo de Libre</li><li>Agente que avisa en GitHub y propone arreglos verificados</li><li>Revisión diaria del repositorio</li><li>Multa estimada por hallazgo</li></ul></div>
+      <div class="plan"><h3>Regulado</h3><div class="price">US$ 29 <small>por dev al mes</small></div><ul><li>Todo lo de Equipo</li><li>Expediente para el abogado</li><li>Registro de uso de IA y auditoría</li><li>Para salud, bancos y seguros</li></ul></div>
+    </div>
+    <p class="src" style="margin-top:16px">Precios de lanzamiento propuestos. Costo manual estimado con guías salariales de Chile 2026–2027 (1 oficial de cumplimiento, 2 analistas y 20 h de abogado al mes).</p>
+  </div>
+</section>
+
+<section class="band" id="instalar">
+  <div class="wrap inst">
+    <div>
+      <h2>Instalación</h2>
+      <p class="sub" style="color:var(--mute)">Necesitas Node 20 o más nuevo y Claude Code. Vigía queda instalado en la carpeta de tu proyecto: desde ese momento, cada chat de Claude Code en esa carpeta pasa por el guardia.</p>
+      <p class="src" style="margin-top:14px">Beta privada: el código se entrega a cada equipo. Pídelo en Contacto.</p>
+    </div>
+    <div class="code">
+      <div class="bar"><span>PowerShell</span><button class="copy" id="copy" type="button">Copiar</button></div>
+<pre id="cmds"><span class="c"># 1. Preparar Vigía</span>
+cd hackathon-infrafuturo
+npm install
+npm run build
+
+<span class="c"># 2. Instalar el guardia en tu proyecto</span>
+node dist/vigia.mjs install C:\ruta\a\tu\proyecto
+
+<span class="c"># 3. (Opcional) Agente que avisa y arregla</span>
+node dist/vigia.mjs agent --port 8787 --repo tu-org/tu-repo</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contacto" style="background:var(--panel)">
+  <div class="wrap contact">
+    <div>
+      <h2>Dale manos a tu agente, sin miedo</h2>
+      <p class="sub" style="color:var(--mute)">Si tu equipo programa con IA y maneja datos de clientes o pacientes, conversemos. Te ayudamos a instalarlo en tu primer proyecto.</p>
+    </div>
+    <div class="cbox">
+      <div><strong>Equipo Vigía</strong><br>Hack Infra Futuro 2026 · Track 05, Infraestructura y Dev Tools</div>
+      <div>GitHub: <a href="https://github.com/lorenzoampuero">github.com/lorenzoampuero</a></div>
+    </div>
+  </div>
+</section>
+
+<footer><span>Vigía · Hecho en Chile</span><span>Con Mistral, Croma e Inkling (Velum Labs)</span></footer>
+
+<script>
+{
+  const btn = document.getElementById('copy');
+  const pre = document.getElementById('cmds');
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(pre.innerText); btn.textContent = 'Copiado'; }
+    catch (e) { btn.textContent = 'Selecciona y copia'; }
+    setTimeout(() => { btn.textContent = 'Copiar'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
